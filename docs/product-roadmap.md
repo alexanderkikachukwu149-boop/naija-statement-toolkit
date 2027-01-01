@@ -78,3 +78,10 @@ See [release checklist](release_checklist.md). Preserve exact integer amounts, e
 ### Private release preparation
 - Concise entry README, detailed guide, explicit supported-format/platform matrix and neutral first-use trial sheet.
 - Private deterministic preview packaging and optional local launcher. Historical private-stage checkpoint. The subsequent public alpha is MIT licensed; independent human trials are still outstanding.
+
+
+### Format accessibility and discovery follow-on
+
+- Historical user-reported UTF-16 import friction motivated strict BOM-marked UTF-16 LE/BE support for fixed/custom/group/wallet CSV, with identical row results and no source rewrites; ambiguous unmarked UTF-16 and invalid encodings are refused.
+- [Market findings and adoption roadmap](market-feedback-plan.md) prioritizes evidence-first workflows, import-ready exports, safe format contribution, and genuine human testing over broad feature claims or artificial stars.
+- The published alpha remains unchanged until the new feature branch is reviewed and approved.

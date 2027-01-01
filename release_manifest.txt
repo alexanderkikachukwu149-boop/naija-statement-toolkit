@@ -30,6 +30,7 @@ docs/acceptance-30-user-simulations.md
 docs/desktop-design.md
 docs/first-use-trial.md
 docs/format_evidence.md
+docs/market-feedback-plan.md
 docs/pilot-facilitator.md
 docs/pilot-participant.md
 docs/pre_release_review.md
@@ -134,6 +135,7 @@ tests/test_account_scope.py
 tests/test_bankstract_profile.py
 tests/test_category_trends.py
 tests/test_coverage_review.py
+tests/test_csv_encoding.py
 tests/test_currency_groups.py
 tests/test_custom_mapping.py
 tests/test_doctor_report.py

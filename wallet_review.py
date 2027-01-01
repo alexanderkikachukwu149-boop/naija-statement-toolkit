@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from statement_toolkit import parse_date, parse_money, ngn, spreadsheet_safe, exclusive_csv
+from statement_toolkit import parse_date, parse_money, ngn, spreadsheet_safe, exclusive_csv, open_statement_csv
 
 MAX_TRANSACTIONS=100000
 HEADERS = ("TransactionRef", "Date", "DebitAccount", "CreditAccount", "Amount", "Status", "Narration")
@@ -67,7 +67,7 @@ def review_wallet(path, selected_account, confirm_ngn):
         raise ValueError("CSV exceeds the initial 20 MiB limit")
     rows = []
     by_reference = defaultdict(list)
-    with path.open("r",encoding="utf-8-sig",newline="") as f:
+    with open_statement_csv(path) as f:
         reader = csv.DictReader(f,strict=True)
         if not reader.fieldnames or len(set(reader.fieldnames))!=len(reader.fieldnames) or set(reader.fieldnames)!=set(HEADERS):
             raise ValueError("headers do not match documented WaaS CSV layout")

@@ -1,8 +1,8 @@
 # Naija Statement Toolkit
 
-**Review bank statements locally. Understand the movements. Keep the original evidence.**
+**Bank statement review, reconciliation checks and analytics — offline, without uploading files.**
 
-Naija Statement Toolkit is an offline-first Python application that converts supported statement formats into consistent, reviewable data. It helps identify possible duplicate transactions, compare exports, inspect coverage, and organize payments with user-created labels. It does not connect to banks, move money, provide accounting certification or upload your statements.
+Built in Nigeria for anyone working with supported financial exports. Naija Statement Toolkit is an offline-first Python application that converts supported statement formats into consistent, reviewable data. It helps identify possible duplicate transactions, compare exports, inspect coverage, and organize payments with user-created labels. It does not connect to banks, move money, provide accounting certification or upload your statements.
 
 > **Experimental alpha · v0.1.0-alpha · MIT.** Built by Xzelenskyy. All bundled examples are fictional. Independent human testing and genuine original-provider format validation remain outstanding.
 
@@ -12,7 +12,7 @@ Naija Statement Toolkit is an offline-first Python application that converts sup
 
 | Task | Workflow |
 | --- | --- |
-| Read statements | Explicit CSV mapping, restricted OFX/QFX, selected XLSX tables, readable PDF tables and optional local scan OCR |
+| Read statements | Explicit CSV mapping (UTF-8 and BOM-marked UTF-16), restricted OFX/QFX, selected XLSX tables, readable PDF tables and optional local scan OCR |
 | Check records | Exact amounts, duplicate hints, optional running-balance checks, independent coverage controls |
 | Compare exports | Exact unique-reference comparison, account-scope safeguards, conservative unresolved match suggestions |
 | Preserve evidence | Source row/page references, private review journal and reproducible evidence packages |
@@ -23,15 +23,17 @@ These are supported workflows, not evidence of integration with a particular ban
 
 ## Start in two minutes
 
-On the tested Linux Mint / Python 3.12.3 environment, open a terminal in the provided project folder:
+On Linux, clone the project or [download the latest experimental source release](https://github.com/alexanderkikachukwu149-boop/naija-statement-toolkit/releases). Then open a terminal in that folder. Python 3.12.3 and 3.13 have been exercised; GUI support requires GTK. Try fictional examples first:
 
 ```sh
+git clone https://github.com/alexanderkikachukwu149-boop/naija-statement-toolkit.git
+cd naija-statement-toolkit
 python3 naija.py doctor
 python3 naija.py demo
 python3 naija.py gui
 ```
 
-The first command checks your environment. The second runs fictional examples without creating permanent reports. The third opens the optional GTK desktop application. The core needs only Python; the desktop, PDF and scanned-PDF features require separate optional local packages. Read [setup and recovery](docs/quickstart.md) for exact prerequisites and limitations.
+The doctor command checks local capabilities, demo runs fictional examples without permanent reports, and gui opens the optional GTK desktop application. Skip the clone commands if you downloaded the source ZIP. The core needs only Python; the desktop, PDF and scanned-PDF features require separate optional local packages. Read [setup and recovery](docs/quickstart.md) for exact prerequisites and limitations.
 
 In the desktop application:
 
@@ -41,7 +43,7 @@ In the desktop application:
 4. Use **Check coverage** in the statement workspace to compare independent source controls.
 5. Export a new report only when you have reviewed the source context.
 
-Try the deliberately incomplete coverage example to learn why a matching net movement does not prove that a statement is complete.
+Try the deliberately incomplete coverage example: equal net movement can hide a missing incoming payment and a missing outgoing payment. The toolkit retains all source rows and makes the missing evidence visible. A matching balance alone is not proof of completeness.
 
 ![Coverage checks detect omitted fictional offsetting movements](docs/screenshots/coverage-check.png)
 
@@ -75,6 +77,7 @@ See [security and privacy](SECURITY.md) and the [release checklist](docs/release
 The project uses fictional fixtures, reproducible unit/desktop tests and deterministic source packaging. The thirty simulated workflows are scripted acceptance tests, **not thirty actual customers**. No independent human acceptance trial or real-bank certification has been completed.
 
 - [Product roadmap](docs/product-roadmap.md)
+- [Market findings and adoption roadmap](docs/market-feedback-plan.md)
 - [Release-readiness record](docs/release-readiness.md)
 - [Fictional pilot instructions](docs/pilot-participant.md) and [facilitator record](docs/pilot-facilitator.md)
 - [Fictional first-use trial scoring sheet](docs/first-use-trial.md)
