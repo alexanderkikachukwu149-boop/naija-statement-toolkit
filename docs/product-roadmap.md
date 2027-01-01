@@ -93,3 +93,11 @@ See [release checklist](release_checklist.md). Preserve exact integer amounts, e
 - All selected rows retained; exact gross in/out and net, explicit date order, destination currency/bank-account confirmation and duplicate acknowledgement. Reject dual-sided/zero rows, mismatching known balance evidence, known desktop coverage differences and unsupported precision; no conversion.
 - CSV hash, trace and totals verification without extraction; private no-overwrite ZIP. Actual downstream QuickBooks import and four-column/card exports remain unverified.
 - Next: independent fictional target-import validation; alternative target templates only with documented semantics.
+
+
+### Desktop experience polish
+
+- Focused first-use screen with direct fictional example, document import and explicit settings; visual review status and grouped export menu.
+- Selected statement row now opens its exact journal evidence without auto-annotation or silent rebinding; chosen row view and prior annotations remain intact.
+- Compact, resizable insight results/evidence split measured within the laptop display; actual fictional screenshots and GTK regressions included.
+- Real first-use testing, screen-reader review and more desktop platforms remain outstanding.

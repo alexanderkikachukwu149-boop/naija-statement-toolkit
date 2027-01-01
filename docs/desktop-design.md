@@ -37,3 +37,19 @@ The review journal includes explicit annotations, source evidence, save/restore,
 The rail now shows five destinations: Statement workspace, Compare & reconcile, Review journal, Spreadsheet import and Wallet transfers. Import, issues and export belong to the statement workflow instead of duplicating sidebar entries. The statement step header communicates current task and full export count; journal restore/pack creation/verification are grouped under Evidence actions. Compare & reconcile has Exact comparison / Match suggestions tabs, with contextual export routing. Compact secondary metric cards and fixed rail width keep views stable on the laptop. Find actions and privacy guidance remain accessible at the bottom. Ctrl+1–7 still reach the same workflow actions.
 
 ![Match suggestions](screenshots/suggestions.png)
+
+
+## Desktop polish and contextual review handoff
+
+- A focused welcome state replaces the initially expanded format form. Choose a statement, try a fictional example, or open document import directly. Source-specific settings become available after selection; import rules are still explicit.
+- Refined evergreen navigation, muted mint surfaces, more consistent net-value cards, clear textual review warning and a visible keyboard focus outline. Filtered-empty state hides unrelated welcome actions while preserving the complete snapshot.
+- Export popover groups normalized transactions, review reports, and downstream import without adding a new persistent navigation destination.
+- The transaction inspector now opens the exact selected source row in the Review journal. The journal's selected-row lens is distinct from all rows or source flags; switching snapshots preserves the existing explicit confirmation and no annotations are automatically made.
+- Compact analytics layout and a draggable divider allocate more working area to the source evidence. The actual fixture window decreased from 1232 × 791 pixels (before) to 1232 × 753 pixels (after); the final window fits the tested 1280 × 800 desktop. This is measured on the current GTK/Linux Mint setup, not a guarantee for all displays.
+- Actual before/after screenshots were captured from the application with synthetic data alone. The public-facing screenshots below show the updated layout; full high-contrast and screen-reader testing remains outstanding.
+
+![Direct source-row journal navigation](screenshots/journal-focused.png)
+
+![Compact, resizable monthly insights](screenshots/insights-monthly.png)
+
+Run `python3 tests/gui_ux_smoke.py` in an active graphical Linux session to verify onboarding, filtered empty state, textual warnings, selected-row handoff and annotation preservation.

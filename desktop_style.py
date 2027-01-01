@@ -8,35 +8,35 @@ ROOT=Path(__file__).resolve().parent
 ICON=ROOT/"assets"/"naija-mark.svg"
 _theme_provider=None
 CSS=b"""
-.naija-shell { background: #f6f7f3; color: #1c322d; }
-.naija-workflow { background: #e9eee7; border: 1px solid #d6e0d5; border-radius: 8px; padding: 4px; }
+.naija-shell { background: #f5f6f2; color: #18342d; }
+.naija-workflow { background: #edf1eb; border: 1px solid #d3ddd2; border-radius: 8px; padding: 4px; }
 .naija-workflow button { padding: 5px 8px; }
 .naija-workflow button.naija-step-active { background-image: none; background-color: #d1e6d8; border-color: #78a690; color: #164e38; font-weight: bold; }
 
-.naija-header { background-image: none; background-color: #103b32; color: #f3f7f2; border-bottom: 1px solid #275346; }
+.naija-header { background-image: none; background-color: #112e28; color: #f3f7f2; border-bottom: 1px solid #365347; }
 .naija-header label { color: #f3f7f2; }
 .naija-header .naija-secondary { background-image: none; background-color: #24564a; border-color: #4b806d; color: #ffffff; }
 .naija-header button.titlebutton { color: #ffffff; }
-.naija-sidebar { background: #103b32; color: #edf5ec; padding: 17px 11px; border-right: 1px solid #275346; }
+.naija-sidebar { background: #112e28; color: #edf5ec; padding: 17px 11px; border-right: 1px solid #365347; }
 .naija-sidebar label { color: #dce8dd; }
 .naija-brand { color: #ffffff; font-weight: bold; font-size: 16px; }
 .naija-sidebar .naija-brand { color: #ffffff; }
 .naija-sidebar .naija-rail-caption { color: #a8c3b3; font-size: 10px; font-weight: bold; }
 .naija-sidebar .naija-rail-button { background-image: none; background-color: transparent; border: 1px solid transparent; box-shadow: none; color: #dce8dd; border-radius: 7px; padding: 8px 9px; font-size: 12px; }
 .naija-sidebar .naija-rail-button:hover { background-color: #24564a; color: #ffffff; }
-.naija-sidebar .naija-rail-active { background-color: #2d6553; border-color: #4b806d; border-left: 3px solid #e3b66b; color: #ffffff; font-weight: bold; }
+.naija-sidebar .naija-rail-active { background-color: #2d6553; border-color: #4b806d; border-left: 3px solid #e4b565; color: #ffffff; font-weight: bold; }
 .naija-sidebar .naija-rail-active label { color: #ffffff; }
 .naija-sidebar .naija-rail-foot { color: #b8d0c3; font-size: 10px; }
 .naija-eyebrow { color: #497062; font-size: 10px; font-weight: bold; }
-.naija-title { color: #153b30; font-size: 25px; font-weight: bold; }
-.naija-subtitle, .naija-muted { color: #435c50; font-size: 12px; }
+.naija-title { color: #153b30; font-size: 27px; font-weight: bold; }
+.naija-subtitle, .naija-muted { color: #39574a; font-size: 12px; }
 .naija-chip { background: #e4efe5; color: #255c46; border: 1px solid #c9dbcc; border-radius: 12px; padding: 4px 10px; font-weight: bold; font-size: 10px; }
-.naija-panel { background: #ffffff; border: 1px solid #d8ded5; border-radius: 9px; padding: 9px; }
+.naija-panel { background: #ffffff; border: 1px solid #d6dfd5; border-radius: 9px; padding: 9px; }
 .naija-section-title { color: #214537; font-size: 14px; font-weight: bold; }
-.naija-card { background: #ffffff; border: 1px solid #d4e0d6; border-radius: 10px; padding: 12px 13px; }
+.naija-card { background: #ffffff; border: 1px solid #d4e0d6; border-radius: 10px; padding: 10px 13px; }
 .naija-card-label { color: #4b665a; font-size: 11px; font-weight: bold; }
 .naija-card-value { color: #173f31; font-weight: bold; font-size: 21px; }
- .naija-card-note { color: #63766e; font-size: 10px; }
+ .naija-card-note { color: #50685c; font-size: 10px; }
 .naija-card.naija-compact { padding: 7px 10px; border-radius: 8px; }
 .naija-compact .naija-card-value { font-size: 18px; }
 .naija-compact .naija-card-label { font-size: 10px; }
@@ -49,21 +49,29 @@ CSS=b"""
 .naija-review-card { background: #fff4df; border-color: #e4c688; }
 .naija-review-card .naija-card-value { color: #714a16; }
 .naija-review-card .naija-card-label, .naija-review-card .naija-card-note { color: #755b31; }
-.naija-primary { background-image: none; background-color: #17684f; color: #ffffff; border-color: #17684f; font-weight: bold; border-radius: 6px; padding: 7px 11px; }
+.naija-primary { background-image: none; background-color: #17664c; color: #ffffff; border-color: #17664c; font-weight: bold; border-radius: 6px; padding: 7px 11px; }
 .naija-primary label { color: #ffffff; }
 .naija-primary:hover { background-color: #24805f; }
-.naija-primary:disabled { background-color: #aebbb4; border-color: #aebbb4; color: #f7f7f7; }
+.naija-primary:disabled { background-color: #b9c5bd; border-color: #b9c5bd; color: #f7f7f7; }
 .naija-secondary { background-image: none; background-color: #ffffff; border: 1px solid #cbd8cd; border-radius: 6px; padding: 7px 9px; color: #234f3e; }
 .naija-secondary:hover { background-color: #e9f3eb; }
-.naija-secondary:disabled { color: #879990; background-color: #f3f6f3; }
-.naija-secondary:disabled label { color: #879990; }
+.naija-secondary:disabled { color: #72867b; background-color: #f3f6f3; }
+.naija-secondary:disabled label { color: #72867b; }
 .naija-table.view { background-color: #ffffff; color: #203b31; }
 .naija-table.view:selected { background-color: #d5e9dc; color: #153b30; }
-.naija-table header button { background-image: none; background-color: #e6ede6; color: #244c3c; font-weight: bold; border-color: #d6e0d6; padding: 7px 5px; }
-.naija-inspector { background: #eaf0e8; border: 1px solid #d6e1d4; border-radius: 7px; padding: 8px 10px; }
+.naija-table header button { background-image: none; background-color: #e9eee8; color: #244c3c; font-weight: bold; border-color: #d6e0d6; padding: 7px 5px; }
+.naija-inspector { background: #eef3ed; border: 1px solid #d6e1d4; border-radius: 7px; padding: 8px 10px; }
 .naija-inspector label { color: #24483b; }
-.naija-empty { background: #ffffff; border: 1px solid #d8ded5; border-radius: 10px; padding: 18px; }
-.naija-empty-title { color: #153b30; font-size: 19px; font-weight: bold; }
+.naija-empty { background: #ffffff; border: 1px solid #d6dfd5; border-radius: 10px; padding: 18px; }
+ .naija-empty-title { color: #153b30; font-size: 22px; font-weight: bold; }
+.naija-welcome-kicker { color: #517465; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+.naija-welcome-step { background: #edf3ee; border: 1px solid #d4e0d7; border-radius: 8px; padding: 9px 14px; }
+.naija-welcome-step-label { color: #234c3d; font-weight: bold; font-size: 12px; }
+.naija-notice { background: #eaf1ed; border: 1px solid #d1dfd6; border-radius: 7px; padding: 5px 9px; color: #29483d; }
+.naija-notice-warning { background: #fff3dd; border-color: #e4c688; color: #765019; }
+.naija-export-heading { color: #254b3c; font-size: 11px; font-weight: bold; }
+.naija-primary:focus, .naija-secondary:focus, .naija-sidebar .naija-rail-button:focus { outline: 2px solid #d4a451; outline-offset: 1px; }
+
 """
 
 def styled(widget,*classes):
