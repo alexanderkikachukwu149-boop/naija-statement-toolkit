@@ -11,6 +11,7 @@ All implementation acceptance uses invented fixtures. A supported schema is not 
 | Readable PDF | Local isolated one-page extraction and explicit collection of up to 30 matching-header pages from one source version | 15 MiB per PDF, page numbering up to 500, selected ranges only; no arbitrary layout inference or complete-statement guarantee |
 | Scanned PDF | Optional isolated English OCR of one clean page, original row preview, corrections and per-row plus coverage confirmation | 15 MiB, max 2200-pixel raster dimension, 300 reviewed rows, 20 columns; no unrestricted/handwritten/irregular recognition or guaranteed completeness |
 | Currency groups | Explicit multi-currency mapped column, separate selected groups; 14 supported currency codes | No FX conversion or combined currency balance; no inferred currency |
+| Accounting import bundle | Documented QuickBooks Online three-column signed CSV, source pointers, exact reconciliation report and local integrity check | Explicit bank account and currency, date order and duplicate acknowledgement; no credit-card import, dual-sided rows, three-decimal currencies, automatic posting or real QuickBooks certification |
 | Reports | Private CSV and JSON, review evidence ZIP, user labels and trend reports | No encrypted storage, bank authentication, automatic posting or legal/accounting certification |
 
 Exact supported currency set: NGN, USD, EUR, GBP, GHS, KES, ZAR, CAD, AUD, INR, JPY, XAF, XOF and KWD. JPY/XAF/XOF use zero decimal places; KWD uses three; the other listed currencies use two.

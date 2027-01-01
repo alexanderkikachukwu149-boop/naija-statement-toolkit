@@ -165,6 +165,8 @@ class ToolkitWindow(Gtk.Window):
         opts.pack_start(self.save,False,False,0)
         self.save_summary=secondary_button("Totals only (CSV / JSON)",lambda b:(extra.popdown(),self.summary_dialog(b)));self.save_summary.set_sensitive(False);opts.pack_start(self.save_summary,False,False,0)
         self.save_issues=secondary_button("Issue list (CSV)",lambda b:(extra.popdown(),self.issues_dialog(b)));self.save_issues.set_sensitive(False);opts.pack_start(self.save_issues,False,False,0)
+        self.save_accounting=secondary_button("Accounting import bundle (ZIP)",lambda b:(extra.popdown(),self.accounting_export_dialog(b)))
+        self.save_accounting.set_sensitive(False);opts.pack_start(self.save_accounting,False,False,0)
         extra.add(opts);opts.show_all();self.step_export.set_popover(extra)
         review_bar=Gtk.Box(spacing=8);box.pack_start(review_bar,False,False,0)
         self.search=Gtk.SearchEntry();self.search.set_placeholder_text("Search description, reference, date or row");self.search.set_hexpand(True)
@@ -262,6 +264,7 @@ class ToolkitWindow(Gtk.Window):
         self.step_export.set_label((f"04  Export {self.group_currency} · {len(self.rows)} rows" if self.group_currency else f"04  Export · {len(self.rows)} rows") if ready else "04  Export")
         for button in (self.step_review,self.step_issues,self.step_insights):button.set_sensitive(ready)
         self.step_export.set_sensitive(ready and not editing)
+        self.save_accounting.set_sensitive(ready and not editing)
 
     def workspace_keys(self,_,event):
         if not event.state & Gdk.ModifierType.CONTROL_MASK:return False
@@ -765,6 +768,55 @@ class ToolkitWindow(Gtk.Window):
         if self.rows is None:raise ValueError("Preview a statement first.")
         if path.resolve()==self.source.resolve():raise ValueError("Choose a destination different from the source.")
         export_summary(self.rows,path,self.checks,source_metadata=self.group_metadata() or getattr(self,"ofx_meta",None))
+
+    def accounting_plan(self,style):
+        from accounting_export import prepare
+        snapshot=self.current_review_snapshot()
+        if snapshot is None:raise ValueError("Preview and review a statement first.")
+        if self.coverage_report and self.coverage_report.get("status")=="differences_found":
+            raise ValueError("Independent coverage differences need review before accounting export.")
+        return prepare(snapshot,style,snapshot.currency)
+
+    def export_accounting_preview(self,path,style,confirm_bank,ack_duplicates):
+        from accounting_export import export_bundle
+        plan=self.accounting_plan(style)
+        return export_bundle(plan,path,confirm_bank_account=confirm_bank,ack_duplicate_hints=ack_duplicates)
+
+    def accounting_export_dialog(self,*_):
+        # Direction is fixed to the documented signed layout. Date order and the
+        # destination account/currency must be confirmed separately by the user.
+        try:plan=self.accounting_plan("dmy")
+        except (ValueError,OSError) as exc:
+            self.details.set_text(f"Accounting export refused: {exc}");return
+        r=plan.report
+        dlg=Gtk.Dialog(title="Prepare accounting import bundle",transient_for=self,modal=True)
+        dlg.add_buttons("Cancel",Gtk.ResponseType.CANCEL,"Choose new ZIP",Gtk.ResponseType.OK)
+        dlg.set_default_size(550,-1)
+        area=dlg.get_content_area();area.set_border_width(14);area.set_spacing(10)
+        area.pack_start(label("QuickBooks-style signed CSV","naija-section-title"),False,False,0)
+        area.pack_start(label(f"{r['source_row_count']} selected rows · {r['currency']} · Money in {r['gross_in']} · Money out {r['gross_out']} · net {r['net']}","naija-muted",wrap=True),False,False,0)
+        area.pack_start(label("All selected rows, not just current filters. Positive means money in; negative means money out. Unencrypted ZIP contains transactions.csv and a separate source-row reconciliation report. Actual QuickBooks import is not independently verified.","naija-muted",wrap=True),False,False,0)
+        dates=Gtk.ComboBoxText();dates.append("dmy","DD/MM/YYYY");dates.append("mdy","MM/DD/YYYY")
+        dates.get_accessible().set_name("Confirm destination date order")
+        area.pack_start(label("Choose date order in the destination account:"),False,False,0);area.pack_start(dates,False,False,0)
+        confirm=Gtk.CheckButton(label=f"Destination is a bank account in {r['currency']}, not a credit card")
+        area.pack_start(confirm,False,False,0)
+        duplicates=Gtk.CheckButton(label=f"I reviewed the {r['duplicate_hints_retained']} possible duplicates; retain them all")
+        if r["duplicate_hints_retained"]:area.pack_start(duplicates,False,False,0)
+        def update(*_):
+            dlg.set_response_sensitive(Gtk.ResponseType.OK,confirm.get_active() and dates.get_active_id() is not None and (not r["duplicate_hints_retained"] or duplicates.get_active()))
+        dates.connect("changed",update);confirm.connect("toggled",update);duplicates.connect("toggled",update);update()
+        dlg.show_all();response=dlg.run();style=dates.get_active_id();bank=confirm.get_active();ack=duplicates.get_active();dlg.destroy()
+        if response!=Gtk.ResponseType.OK:return
+        chooser=Gtk.FileChooserDialog(title="Save private accounting export bundle",parent=self,action=Gtk.FileChooserAction.SAVE)
+        chooser.add_buttons("Cancel",Gtk.ResponseType.CANCEL,"Save new ZIP",Gtk.ResponseType.ACCEPT)
+        chooser.set_current_name("accounting-import.zip")
+        response=chooser.run();filename=chooser.get_filename();chooser.destroy()
+        if response==Gtk.ResponseType.ACCEPT and filename:
+            try:
+                r=self.export_accounting_preview(Path(filename),style,bank,ack)
+                self.details.set_text(f"Saved {r['export_row_count']} source rows in a private unencrypted ZIP. Verify the target account before importing.")
+            except (ValueError,OSError,csv.Error) as exc:self.details.set_text(f"Accounting export refused: {exc}")
 
     def summary_dialog(self,*_):
         if self.rows is None:return

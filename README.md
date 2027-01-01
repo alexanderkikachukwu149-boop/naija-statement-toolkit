@@ -16,6 +16,7 @@ Built in Nigeria for anyone working with supported financial exports. Naija Stat
 | Check records | Exact amounts, duplicate hints, optional running-balance checks, independent coverage controls |
 | Compare exports | Exact unique-reference comparison, account-scope safeguards, conservative unresolved match suggestions |
 | Preserve evidence | Source row/page references, private review journal and reproducible evidence packages |
+| Prepare accounting import | Signed three-column CSV plus separate source-row reconciliation report in a private ZIP; no automatic posting |
 | Understand your money | Monthly gross movements, description groups, recurring debit candidates, user-created labels, category trends and period comparisons |
 | Protect privacy | Local processing, no credentials, original files unchanged, no-overwrite exports, separate currency groups |
 
@@ -56,6 +57,7 @@ python3 naija.py compare --help
 python3 naija.py coverage --help
 python3 naija.py insights --help
 python3 naija.py categories --help
+python3 naija.py accounting-export --help
 python3 naija.py test
 ```
 
