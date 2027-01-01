@@ -12,7 +12,7 @@ from xlsx_import import read_table,export_table
 
 ROOT=Path(__file__).resolve().parent
 VERSION="0.1.0-alpha"
-COMMANDS={"csv":"statement_toolkit","wallet":"wallet_review","xlsx":"xlsx_import","compare":"statement_compare","ofx":"ofx_import","pdf":"pdf_import","group":"currency_groups","coverage":"coverage_review","insights":"statement_insights","categories":"statement_categories","verify-pack":"evidence_pack",
+COMMANDS={"csv":"statement_toolkit","wallet":"wallet_review","xlsx":"xlsx_import","compare":"statement_compare","ofx":"ofx_import","pdf":"pdf_import","group":"currency_groups","coverage":"coverage_review","accounting-export":"accounting_export","insights":"statement_insights","categories":"statement_categories","verify-pack":"evidence_pack",
           "gui":"toolkit_gui","wallet-gui":"wallet_review_gui","xlsx-gui":"xlsx_import_gui"}
 
 def diagnostic_report():

@@ -6,6 +6,7 @@ CONTRIBUTING.md
 LICENSE
 README.md
 SECURITY.md
+accounting_export.py
 assets/naija-mark.svg
 build_preview.py
 categories_gui.py
@@ -112,6 +113,7 @@ suggestions_gui.py
 tests/benchmark_compare.py
 tests/benchmark_suggestions.py
 tests/gui_account_scope_smoke.py
+tests/gui_accounting_export_smoke.py
 tests/gui_capability_smoke.py
 tests/gui_categories_smoke.py
 tests/gui_category_trends_smoke.py
@@ -132,6 +134,7 @@ tests/office_interop_smoke.py
 tests/pdf_fixture.py
 tests/simulate_30_users.py
 tests/test_account_scope.py
+tests/test_accounting_export.py
 tests/test_bankstract_profile.py
 tests/test_category_trends.py
 tests/test_coverage_review.py

@@ -359,3 +359,22 @@ python3 naija.py categories examples/synthetic-insights.csv new-comparison.csv -
 ![Monthly category detail](screenshots/category-trends.png)
 
 ![Two observed month comparison](screenshots/category-comparison.png)
+
+
+## Prepare a signed accounting import bundle
+
+The toolkit can prepare a local ZIP containing `transactions.csv` in the documented QuickBooks Online three-column layout (Date, Description, Amount), a source-row reconciliation JSON and instructions. This does not log in to QuickBooks or post to a ledger. The layout is based on [Intuit's official CSV guide](https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-transactions/format-csv-files-excel-bank-transactions-quickbooks/L4BjLWckq_US_en_US); no actual QuickBooks import has been independently verified.
+
+The export is scoped to a confirmed bank account and its existing statement currency. Choose DMY or MDY explicitly. Incoming amounts are positive, outgoing negative. All selected rows, including possible duplicates, are exported once; filtering the desktop table never narrows the export. Dual-sided or zero rows are refused rather than silently netted. No currency conversion or rounding; currencies with three decimal places are refused in this initial target. Reported adjacent-balance mismatches (when checks supplied) and known desktop coverage differences block export. Absent coverage controls do not establish completeness. Credit cards and four-column target mapping are deliberately excluded until independently verified.
+
+Fictional example, inspect first:
+
+```sh
+python3 naija.py accounting-export examples/synthetic-split.csv --profile split --date-format dmy --target-date dmy --confirm-currency NGN --preview
+python3 naija.py accounting-export examples/synthetic-split.csv fictional-accounting.zip --profile split --date-format dmy --target-date dmy --confirm-currency NGN --confirm-bank-account --ack-duplicates
+python3 naija.py accounting-export fictional-accounting.zip --verify
+```
+
+The example has four source rows including one possible duplicate, NGN 10,000.00 in, 3,500.50 out and 6,499.50 net. Acknowledge duplicate hints only after reviewing them; the app does not decide which transactions should eventually be posted. Extract the ZIP locally and select only the CSV in the destination application after you confirm the account settings. The separate report records source row/ordinal, original worksheet or PDF pointers where present, exact signed minor amounts, escaped descriptions, gross totals and a CSV hash. It does not prove the source was authentic or complete. The ZIP is unencrypted; keep it private and never post a real example publicly.
+
+Desktop: in the reviewed Statement workspace, choose Export → Accounting import bundle (ZIP), set the target date order, confirm bank account/currency and acknowledge any duplicate hints. It exports the full selected snapshot, not the filtered table.

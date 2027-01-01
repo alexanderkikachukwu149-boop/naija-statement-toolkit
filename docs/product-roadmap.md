@@ -85,3 +85,11 @@ See [release checklist](release_checklist.md). Preserve exact integer amounts, e
 - Historical user-reported UTF-16 import friction motivated strict BOM-marked UTF-16 LE/BE support for fixed/custom/group/wallet CSV, with identical row results and no source rewrites; ambiguous unmarked UTF-16 and invalid encodings are refused.
 - [Market findings and adoption roadmap](market-feedback-plan.md) prioritizes evidence-first workflows, import-ready exports, safe format contribution, and genuine human testing over broad feature claims or artificial stars.
 - The published alpha remains unchanged until the new feature branch is reviewed and approved.
+
+
+### Accounting import preparation (first target)
+
+- Documented QuickBooks Online signed three-column CSV plus separate row-trace and reconciliation report bundled locally.
+- All selected rows retained; exact gross in/out and net, explicit date order, destination currency/bank-account confirmation and duplicate acknowledgement. Reject dual-sided/zero rows, mismatching known balance evidence, known desktop coverage differences and unsupported precision; no conversion.
+- CSV hash, trace and totals verification without extraction; private no-overwrite ZIP. Actual downstream QuickBooks import and four-column/card exports remain unverified.
+- Next: independent fictional target-import validation; alternative target templates only with documented semantics.
