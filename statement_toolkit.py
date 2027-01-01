@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Normalize explicitly supported CSV schemas with exact currency-specific minor units."""
 import argparse
+import codecs
+import io
 import csv
 import datetime as dt
 import json
@@ -135,6 +137,28 @@ def origin_location(row):
     if row.origin_page is not None:return f"PDF page {row.origin_page}, extracted line {row.origin_row}"
     return f"original worksheet row {row.origin_row}" if row.origin_row is not None else ""
 
+@contextmanager
+def open_statement_csv(path):
+    """Strict BOM-aware CSV reader; no heuristic decoding and no source writes."""
+    max_bytes=20*1024*1024
+    with Path(path).open("rb") as raw:
+        if os.fstat(raw.fileno()).st_size>max_bytes:
+            raise ValueError("CSV exceeds the initial 20 MiB limit")
+        prefix=raw.read(4);raw.seek(0)
+        if prefix.startswith((codecs.BOM_UTF32_LE,codecs.BOM_UTF32_BE)):
+            raise ValueError("UTF-32 CSV is unsupported; use UTF-8 or BOM-marked UTF-16")
+        encoding="utf-16" if prefix.startswith((codecs.BOM_UTF16_LE,codecs.BOM_UTF16_BE)) else "utf-8-sig"
+        with io.TextIOWrapper(raw,encoding=encoding,errors="strict",newline="") as text:
+            def lines():
+                try:
+                    for line in text:
+                        if "\x00" in line:
+                            raise ValueError("CSV contains NUL characters; use UTF-8 or BOM-marked UTF-16")
+                        yield line
+                except UnicodeError:
+                    raise ValueError("CSV text encoding is invalid; use UTF-8 or BOM-marked UTF-16") from None
+            yield lines()
+
 def normalize(path, profile, date_format, mapping=None):
     if profile == "ofx":
         if date_format!="iso" or mapping is not None:raise ValueError("OFX requires its posted date format, not custom mapping")
@@ -152,7 +176,7 @@ def normalize(path, profile, date_format, mapping=None):
         raise ValueError("CSV exceeds the initial 20 MiB limit")
     rows, seen = [], set()
     headers = PROFILES[profile]
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
+    with open_statement_csv(path) as f:
         reader = csv.DictReader(f, strict=True)
         if reader.fieldnames is None or len(set(reader.fieldnames)) != len(reader.fieldnames):
             raise ValueError("missing or duplicate headers")
@@ -214,7 +238,7 @@ def read_headers(path, delimiter="comma"):
     """Inspect only the column names; no financial row content is returned."""
     if path.stat().st_size > 20*1024*1024:
         raise ValueError("CSV exceeds the initial 20 MiB limit")
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
+    with open_statement_csv(path) as f:
         headers = csv.DictReader(f, strict=True,delimiter=csv_delimiter(delimiter)).fieldnames
     return validate_headers(headers)
 
@@ -302,7 +326,7 @@ def normalize_custom(path, date_format, mapping, *, group_currencies=False):
     if not isinstance(mapping,dict):raise ValueError("custom mapping must be an object")
     if mapping.get("date_format",date_format)!=date_format:raise ValueError("selected date format conflicts with the mapping template")
     rows, seen, origins = [], set(), set()
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
+    with open_statement_csv(path) as f:
         reader = csv.DictReader(f, strict=True,delimiter=csv_delimiter(mapping.get("delimiter","comma")))
         mapping = validate_mapping(mapping, reader.fieldnames)
         selected_currency=mapping.get("statement_currency","NGN")

@@ -4,9 +4,9 @@ All implementation acceptance uses invented fixtures. A supported schema is not 
 
 | Source | Implemented and tested scope | Important limits |
 | --- | --- | --- |
-| CSV | Explicit split, signed, documented Bankstract normalized CSV profile; custom columns with ISO/DMY/MDY, comma/semicolon/tab and two number conventions | UTF-8, 20 MiB, 100,000 rows, explicit signs and currency; unfamiliar fields must be mapped or explicitly ignored |
+| CSV | Explicit split, signed, documented Bankstract normalized CSV profile; custom columns with ISO/DMY/MDY, comma/semicolon/tab and two number conventions | UTF-8 (with or without BOM), BOM-marked UTF-16 LE/BE, 20 MiB, 100,000 rows, explicit signs and currency; unfamiliar fields must be mapped or explicitly ignored |
 | XML OFX / legacy QFX | Restricted posted checking/savings/money-market single-account statements | 20 MiB, 50,000 transaction limit, supported encodings only; no pending/card/investment/loan transactions, foreign currency overrides or correction instructions; account metadata not authenticity |
-| Wallet-transfer CSV | Documented Access Bank WaaS intermediary layout with explicit wallet perspective | Synthetic only; no API connection or retail bank statement certification; failed, conflicting or unrelated movements withheld |
+| Wallet-transfer CSV | Documented Access Bank WaaS intermediary layout with explicit wallet perspective | UTF-8/BOM-marked UTF-16; synthetic only; no API connection or retail bank statement certification; failed, conflicting or unrelated movements withheld |
 | XLSX | Restricted selected sheet and table extraction | No legacy XLS, XLSM, formula calculation, external links or automatic provider layout detection |
 | Readable PDF | Local isolated one-page extraction and explicit collection of up to 30 matching-header pages from one source version | 15 MiB per PDF, page numbering up to 500, selected ranges only; no arbitrary layout inference or complete-statement guarantee |
 | Scanned PDF | Optional isolated English OCR of one clean page, original row preview, corrections and per-row plus coverage confirmation | 15 MiB, max 2200-pixel raster dimension, 300 reviewed rows, 20 columns; no unrestricted/handwritten/irregular recognition or guaranteed completeness |

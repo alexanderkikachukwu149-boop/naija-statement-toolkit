@@ -9,11 +9,17 @@ gi.require_version("Gtk","3.0")
 from gi.repository import Gtk, GLib
 from toolkit_gui import ToolkitWindow, ROOT
 
-def main():
+def main(utf16=False):
     w=ToolkitWindow()
     w.profile.set_active_id("custom")
     w.date_format.set_active_id("dmy")
     p=ROOT/"examples/synthetic-custom.csv"
+    temp=None
+    if utf16:
+        temp=tempfile.TemporaryDirectory()
+        original_text=p.read_text(encoding="utf-8-sig")
+        p=Path(temp.name)/"fictional-utf16.csv"
+        p.write_text(original_text,encoding="utf-16")
     w.file.set_filename(str(p))
     original=p.read_bytes()
     state={"mapped":False,"ignored":False,"attempts":0,"error":None}
@@ -54,6 +60,7 @@ def main():
         assert rows[-1]["balance_status"]=="match"
     assert p.read_bytes()==original
     w.destroy()
-    print("GTK mapping dialog, ignore confirmation, preview, export and unchanged source verified.")
+    if temp is not None:temp.cleanup()
+    print(("UTF-16: " if utf16 else "")+"GTK mapping dialog, ignore confirmation, preview, export and unchanged source verified.")
 if __name__ == "__main__":
-    main()
+    main("--utf16" in sys.argv[1:])

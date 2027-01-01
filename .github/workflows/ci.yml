@@ -1,0 +1,44 @@
+name: Core regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core / Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Show local capability flags
+        run: python naija.py doctor --json
+      - name: Run unit regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Run fictional command-line demo
+        run: python naija.py demo
+      - name: Verify synthetic source package
+        run: |
+          python build_preview.py --output "$RUNNER_TEMP/naija-ci-preview.zip"
+          python build_preview.py --verify "$RUNNER_TEMP/naija-ci-preview.zip" --compare-source
