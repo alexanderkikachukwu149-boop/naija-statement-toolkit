@@ -1,0 +1,12 @@
+TransactionRef,Date,DebitAccount,CreditAccount,Amount,Status,Narration
+DEMO-01,2027-01-01,DEMO-WALLET-B,DEMO-WALLET-A,1000.00,SUCCESS,Fictional incoming transfer
+DEMO-02,2027-01-02,DEMO-WALLET-A,DEMO-WALLET-B,123.45,SUCCESS,Fictional outgoing transfer
+DEMO-03,2027-01-02,DEMO-WALLET-A,DEMO-WALLET-B,50.00,FAILED,Fictional failed transfer
+DEMO-04,2027-01-02,DEMO-WALLET-B,DEMO-WALLET-C,75.00,SUCCESS,Fictional unrelated transfer
+DEMO-05,2027-01-03,DEMO-WALLET-A,DEMO-WALLET-A,10.00,SUCCESS,Fictional self transfer
+DEMO-06,2027-01-03,DEMO-WALLET-A,DEMO-WALLET-B,20.00,PENDING,Fictional unresolved status
+DEMO-07,2027-01-03,DEMO-WALLET-C,DEMO-WALLET-A,25.00,SUCCESS,Fictional repeated transfer
+DEMO-07,2027-01-03,DEMO-WALLET-C,DEMO-WALLET-A,25.00,SUCCESS,Fictional repeated transfer
+DEMO-08,2027-01-04,DEMO-WALLET-A,DEMO-WALLET-C,100.00,SUCCESS,Fictional conflicting transfer
+DEMO-08,2027-01-04,DEMO-WALLET-A,DEMO-WALLET-C,100.00,FAILED,Fictional conflicting transfer
+DEMO-09,2027-01-05,DEMO-WALLET-B,DEMO-WALLET-A,20.00,SUCCESS,Fictional additional incoming transfer

@@ -1,0 +1,14 @@
+{
+  "date": "Date",
+  "description": "Description",
+  "debit": "Debit",
+  "credit": "Credit",
+  "balance": "Balance",
+  "reference": "Reference",
+  "currency": "Currency",
+  "statement_currency": "EUR",
+  "decimal_style": "comma",
+  "delimiter": "semicolon",
+  "date_format": "dmy",
+  "ignore": []
+}

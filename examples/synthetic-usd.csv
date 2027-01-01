@@ -1,0 +1,5 @@
+Date,Description,Amount,Reference,Currency,Balance
+01/02/2027,Fictional deposit,1000.00,USD-DEMO-1,USD,1000.00
+01/03/2027,Fictional purchase,-125.46,USD-DEMO-2,USD,874.54
+01/04/2027,Fictional transit,-4.54,USD-DEMO-3,USD,870.00
+01/04/2027,Fictional transit,-4.54,USD-DEMO-3,USD,870.00

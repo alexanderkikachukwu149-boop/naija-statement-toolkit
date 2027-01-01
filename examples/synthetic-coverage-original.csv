@@ -1,0 +1,4 @@
+__pdf_page,__pdf_line,Date,Description,Debit,Credit,Reference,Currency
+1,3,2027-01-01,Fictional transfer in,,500.00,COV-001,NGN
+1,4,2027-01-01,Fictional transfer out,500.00,,COV-002,NGN
+2,3,2027-01-02,Fictional purchase,600.00,,COV-003,NGN

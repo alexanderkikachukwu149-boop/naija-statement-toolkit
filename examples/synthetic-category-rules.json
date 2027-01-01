@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "naija_category_rules",
+  "rules": [
+    {"currency": "NGN", "direction": "out", "description_key": "fictional streaming", "label": "Subscriptions"},
+    {"currency": "NGN", "direction": "out", "description_key": "fictional groceries", "label": "Groceries"},
+    {"currency": "NGN", "direction": "out", "description_key": "fictional transfer out", "label": "Transfers"}
+  ]
+}

@@ -1,0 +1,12 @@
+Date,Description,Debit,Credit,Reference,Currency
+2026-01-05,Fictional allowance,,20000.00,INS-001,NGN
+2026-01-10,Fictional streaming,1000.00,,INS-002,NGN
+2026-01-15,Fictional groceries,1500.00,,INS-003,NGN
+2026-01-22,Fictional transfer out,2000.00,,INS-004,NGN
+2026-02-05,Fictional allowance,,20000.00,INS-005,NGN
+2026-02-10,Fictional streaming,1000.00,,INS-006,NGN
+2026-02-18,Fictional groceries,2000.00,,INS-007,NGN
+2026-03-05,Fictional allowance,,19000.00,INS-008,NGN
+2026-03-10,Fictional streaming,1000.00,,INS-009,NGN
+2026-03-20,Fictional transfer out,2500.00,,INS-010,NGN
+2026-03-24,Fictional adjustment,500.00,500.00,INS-011,NGN

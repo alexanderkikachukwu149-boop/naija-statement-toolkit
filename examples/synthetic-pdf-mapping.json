@@ -1,0 +1,13 @@
+{
+  "date": "Date",
+  "description": "Description",
+  "debit": "Debit",
+  "credit": "Credit",
+  "reference": "Reference",
+  "currency": "Currency",
+  "statement_currency": "NGN",
+  "origin_page": "__pdf_page",
+  "origin_row": "__pdf_line",
+  "date_format": "iso",
+  "ignore": []
+}

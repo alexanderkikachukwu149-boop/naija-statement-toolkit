@@ -1,0 +1,302 @@
+[
+  {
+    "case": 1,
+    "persona": "Chidi",
+    "role": "Nigerian student",
+    "goal": "Find allowance spending and repeated debit",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "₦20,000 in, ₦5,500 out, ₦14,500 net; one repeat flagged, 4 records retained.",
+    "seconds": 1.56
+  },
+  {
+    "case": 2,
+    "persona": "Ada",
+    "role": "Wallet user",
+    "goal": "Separate successful movements from failed/pending/repeated transfers",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "2 candidate transfers, 8 withheld, ₦11,800 candidate net; all 10 preserved; wrong wallet warned and unconfirmed currency refused.",
+    "seconds": 2.74
+  },
+  {
+    "case": 3,
+    "persona": "Léa",
+    "role": "French student",
+    "goal": "Import ambiguous regional dates and comma decimals",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "EUR 998.16, three actual DMY dates; wrong MDY rejected on invalid date. Ambiguous dates alone require user choice.",
+    "seconds": 1.49
+  },
+  {
+    "case": 4,
+    "persona": "Daniel",
+    "role": "Campus freelancer",
+    "goal": "Map expense-positive amounts and explicitly ignore category",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Expense-positive mapping produces ₦7,500 net; missing direction refused. Category explicitly ignored, not silently inferred.",
+    "seconds": 1.47
+  },
+  {
+    "case": 5,
+    "persona": "Musa",
+    "role": "Cross-border contractor",
+    "goal": "Prevent a combined mixed-currency total",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Mixed file grouped directly using mapped currency column; NGN 5,000.00 and USD 25.00 remain separate, each exported with original row trace. No combined total or FX.",
+    "seconds": 2.16
+  },
+  {
+    "case": 6,
+    "persona": "Hana",
+    "role": "Exchange student",
+    "goal": "Import whole-yen movements; refuse invalid precision",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "JPY 750 with no decimals; fractional yen refused instead of rounding.",
+    "seconds": 1.78
+  },
+  {
+    "case": 7,
+    "persona": "Adaeze",
+    "role": "Charity treasurer",
+    "goal": "Compare overlapping same-account statement exports",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "One aligned, one only A, one only B; 4 source rows in 3 findings; no false match.",
+    "seconds": 2.05
+  },
+  {
+    "case": 8,
+    "persona": "Amaka",
+    "role": "Small-business bookkeeper",
+    "goal": "Trace changed receipt and posting date",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "₦250 credit difference and shifted date each flagged precisely; no fee assumption.",
+    "seconds": 1.69
+  },
+  {
+    "case": 9,
+    "persona": "Femi",
+    "role": "Inventory clerk",
+    "goal": "Withhold multiple repeated-reference rows",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "All three repeated-reference source rows retained and withheld from suggestions; no deletion.",
+    "seconds": 2.02
+  },
+  {
+    "case": 10,
+    "persona": "Zara",
+    "role": "Independent contractor",
+    "goal": "Resolve amount/date candidates without ambiguous pairing",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "±1 day finds one mutually unique reciprocal pair, 3 ambiguities; ±0 removes the date-shifted candidate.",
+    "seconds": 1.94
+  },
+  {
+    "case": 11,
+    "persona": "Chidi II",
+    "role": "Travel reimbursement clerk",
+    "goal": "Reject false opposite-direction matches and mixed-currency comparison",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Opposite directions not suggested; mixed currencies refused, no export.",
+    "seconds": 1.84
+  },
+  {
+    "case": 12,
+    "persona": "Tola",
+    "role": "Audit trainee",
+    "goal": "Refuse accidentally comparing same source file",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Same path and hard-linked same file both rejected.",
+    "seconds": 2.04
+  },
+  {
+    "case": 13,
+    "persona": "Maya",
+    "role": "US freelancer",
+    "goal": "Import XML OFX and identify repeat FITIDs with preserved timestamp",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "USD 485.66; two repeated FITIDs flagged, all three rows retained, timezone text and ordinal preserved.",
+    "seconds": 1.66
+  },
+  {
+    "case": 14,
+    "persona": "Elias",
+    "role": "German nonprofit treasurer",
+    "goal": "Import legacy QFX with Windows-1252 characters",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Legacy EUR QFX imported with intact Windows-1252 accent; EUR 90.55, two rows.",
+    "seconds": 1.63
+  },
+  {
+    "case": 15,
+    "persona": "Nneka",
+    "role": "School finance assistant",
+    "goal": "Extract XLSX table and preserve worksheet trace",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Three XLSX rows become NGN 487.67; worksheet rows 3/4/5 survive. Explicit extraction and mapping required.",
+    "seconds": 2.56
+  },
+  {
+    "case": 16,
+    "persona": "Tomas",
+    "role": "Multi-account auditor",
+    "goal": "Protect account scope and avoid asserting global FITID identity",
+    "method": "GTK + core",
+    "status": "PASS",
+    "observed": "Multi-statement and pending OFX refused; different account/institution metadata blocked despite explicit confirmation, same metadata allowed. No identity token exported.",
+    "seconds": 1.6
+  },
+  {
+    "case": 17,
+    "persona": "Nora",
+    "role": "PDF-only cardholder",
+    "goal": "Import a bank statement supplied only as PDF",
+    "method": "GTK",
+    "status": "PARTIAL",
+    "observed": "Supported isolated text-table PDF now through import/export with page and line trace. Prose/irregular or scanned PDF still cannot reliably be converted automatically.",
+    "seconds": 2.38
+  },
+  {
+    "case": 18,
+    "persona": "Salma",
+    "role": "Kuwaiti merchant",
+    "goal": "Preserve three-decimal KWD amounts, refuse invalid JPY precision",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "KWD 485.660 exactly; unsupported fractional JPY rejected rather than rounded.",
+    "seconds": 1.52
+  },
+  {
+    "case": 19,
+    "persona": "Amara",
+    "role": "Internal-controls assistant",
+    "goal": "Record review disposition without changing flags or totals",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Reviewed annotation retained; source issue still flagged and USD 865.46 net unchanged.",
+    "seconds": 1.66
+  },
+  {
+    "case": 20,
+    "persona": "Ngozi",
+    "role": "Nonprofit treasurer",
+    "goal": "Save and restore a journal in a fresh session",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Saved journal restored in fresh actual window with exact fingerprint/recipe; notes restored without raw rows.",
+    "seconds": 2.73
+  },
+  {
+    "case": 21,
+    "persona": "Tariq",
+    "role": "Compliance reviewer",
+    "goal": "Refuse restoring journal for a different source",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "USD journal refused for EUR snapshot; matching original successfully restored.",
+    "seconds": 2.07
+  },
+  {
+    "case": 22,
+    "persona": "Lina",
+    "role": "Accountant",
+    "goal": "Export all rows while reviewing a filtered issue list",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "One visible issue, four full-export rows, one issue-only row and USD 865.46 totals.",
+    "seconds": 1.63
+  },
+  {
+    "case": 23,
+    "persona": "Dayo",
+    "role": "Evidence reviewer",
+    "goal": "Create evidence ZIP and detect altered contained report",
+    "method": "GTK + verifier",
+    "status": "PASS",
+    "observed": "Six-part ZIP verified; modified report rejected. Integrity is not authentication; ZIP unencrypted.",
+    "seconds": 1.68
+  },
+  {
+    "case": 24,
+    "persona": "Aisha",
+    "role": "Office administrator",
+    "goal": "Refuse overwrites, preserve source, verify private file mode",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Existing CSV/JSON/ZIP refused and bytes unchanged; new files mode 0600 on Linux.",
+    "seconds": 1.5
+  },
+  {
+    "case": 25,
+    "persona": "Ife",
+    "role": "First-time laptop user",
+    "goal": "Navigate with shortcuts, preserve selected issue and fit screen",
+    "method": "GTK scripted",
+    "status": "PASS",
+    "observed": "Actual GTK controls fit 1280×800; filtered selection survived navigation, find actions worked; 4 rows exported. Scripted, not human accessibility validation.",
+    "seconds": 3.01
+  },
+  {
+    "case": 26,
+    "persona": "Marisol",
+    "role": "European freelancer",
+    "goal": "Save and reload a mapping template; reject wrong header",
+    "method": "GTK + mapping API",
+    "status": "PASS",
+    "observed": "EUR 107.00 reproducible with local template; changed headers rejected.",
+    "seconds": 1.56
+  },
+  {
+    "case": 27,
+    "persona": "Chinedu",
+    "role": "Office assistant",
+    "goal": "Reject bad dates and contradictory debit/credit, recover safely",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "Bad date and double-sided split row refused; valid statement loads afterwards.",
+    "seconds": 1.67
+  },
+  {
+    "case": 28,
+    "persona": "Nia",
+    "role": "Integration developer",
+    "goal": "Run deterministic CLI candidate export and no-overwrite",
+    "method": "CLI",
+    "status": "PASS",
+    "observed": "CLI exit 0, 10 findings with correct status counts; duplicate destination rejected.",
+    "seconds": 0.8
+  },
+  {
+    "case": 29,
+    "persona": "Elena",
+    "role": "Privacy-conscious treasurer",
+    "goal": "Safe CSV text and minimized totals report",
+    "method": "GTK",
+    "status": "PASS",
+    "observed": "NGN 75.00; formula-like text escaped, leading zeros preserved in CSV text, totals omit descriptions/references.",
+    "seconds": 1.65
+  },
+  {
+    "case": 30,
+    "persona": "Kofi",
+    "role": "Low-RAM developer",
+    "goal": "Count crowded match candidates without materializing all edges",
+    "method": "GTK stress",
+    "status": "PASS",
+    "observed": "20,000 unresolved records, 100 million possible edges counted, 100 preview rows, 20,000 full findings exported; total simulated workflow 5.94s, peak RSS 134.8 MiB.",
+    "seconds": 7.64
+  }
+]

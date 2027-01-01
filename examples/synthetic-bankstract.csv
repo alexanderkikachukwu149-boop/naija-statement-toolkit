@@ -1,0 +1,7 @@
+date,narration,debit,credit,balance,reference,currency,has_time
+2027-01-01T00:00:00,Fictional opening deposit,0,10000,10000,DEMO-01,NGN,false
+2027-01-02T09:01:02,Fictional combined posting,2500.50,100,7599.50,DEMO-02,NGN,true
+2027-01-03T12:00:00,Fictional transport,500,0,7099.50,DEMO-03,NGN,true
+2027-01-03T12:00:00,Fictional transport,500,0,6599.50,DEMO-04,NGN,true
+2027-01-04T00:00:00,Fictional adjustment,0,0.01,6599.52,DEMO-05,NGN,false
+2027-01-05T00:00:00,Fictional missing balance,20,0,,DEMO-06,NGN,true

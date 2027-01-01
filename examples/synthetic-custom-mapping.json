@@ -1,0 +1,12 @@
+{
+  "date": "Booking day",
+  "description": "Details",
+  "credit": "Money In",
+  "debit": "Money Out",
+  "balance": "Running balance",
+  "reference": "Txn ID",
+  "currency": "Currency",
+  "ignore": [
+    "Internal note"
+  ]
+}

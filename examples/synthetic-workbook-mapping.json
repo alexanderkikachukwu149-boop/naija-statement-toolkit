@@ -1,0 +1,11 @@
+{
+  "date": "Date",
+  "description": "Details",
+  "debit": "Debit",
+  "credit": "Credit",
+  "balance": "Balance",
+  "reference": "Reference",
+  "currency": "Currency",
+  "ignore": [],
+  "origin_row": "__worksheet_row"
+}

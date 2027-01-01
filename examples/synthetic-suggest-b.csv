@@ -1,0 +1,6 @@
+Date,Description,Debit,Credit,Reference
+01/01/2027,Fictional exact deposit,,500.00,REF-EXACT
+03/01/2027,Fictional shop B,12.34,,B-NEW
+03/01/2027,Fictional same amount B,25.00,,B-001
+06/01/2027,Fictional unmatched opposite direction,,15.00,B-002
+06/01/2027,Fictional repeat B,50.00,,A-REPEAT

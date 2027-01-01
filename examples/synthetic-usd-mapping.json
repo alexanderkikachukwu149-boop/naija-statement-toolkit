@@ -1,0 +1,12 @@
+{
+  "date": "Date",
+  "description": "Description",
+  "amount": "Amount",
+  "positive_means": "credit",
+  "reference": "Reference",
+  "currency": "Currency",
+  "balance": "Balance",
+  "statement_currency": "USD",
+  "decimal_style": "period",
+  "ignore": []
+}

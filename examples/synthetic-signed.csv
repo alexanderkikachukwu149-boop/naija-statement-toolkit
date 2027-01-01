@@ -1,0 +1,5 @@
+transaction_date,narration,amount,reference
+2027-01-01,Fictional opening deposit,10000.00,DEMO-01
+2027-01-02,Fictional book purchase,-2500.50,DEMO-02
+2027-01-03,Fictional transport,-500.00,DEMO-03
+2027-01-03,Fictional transport,-500.00,DEMO-03

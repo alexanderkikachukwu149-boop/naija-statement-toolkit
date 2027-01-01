@@ -1,0 +1,7 @@
+Date,Description,Debit,Credit,Reference
+01/01/2027,Fictional opening movement,,500.00,DEMO-001
+02/01/2027,Fictional purchase,12.34,,DEMO-002
+03/01/2027,Fictional repeat,25.00,,DEMO-003
+04/01/2027,Fictional second repeat,25.00,,DEMO-003
+05/01/2027,Fictional only A,15.00,,DEMO-004
+06/01/2027,Fictional no reference,10.00,,

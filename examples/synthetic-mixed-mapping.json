@@ -1,0 +1,11 @@
+{
+  "date": "Day",
+  "description": "Text",
+  "amount": "Value",
+  "reference": "Ref",
+  "currency": "Ccy",
+  "statement_currency": "NGN",
+  "positive_means": "credit",
+  "date_format": "iso",
+  "ignore": []
+}

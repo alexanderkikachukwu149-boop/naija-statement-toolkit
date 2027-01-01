@@ -1,0 +1,5 @@
+Booking day,Details,Money In,Money Out,Running balance,Txn ID,Currency,Internal note
+01/01/2027,Fictional deposit,1000,,1000,DEMO-C1,NGN,ignore me
+02/01/2027,Fictional purchase,,123.45,876.55,DEMO-C2,NGN,private example
+03/01/2027,Fictional adjustment,50,20,906.55,DEMO-C3,NGN,synthetic
+03/01/2027,Fictional purchase,,123.45,783.10,DEMO-C4,NGN,synthetic

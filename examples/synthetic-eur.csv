@@ -1,0 +1,5 @@
+Date;Description;Debit;Credit;Balance;Reference;Currency
+01/02/2027;Fictional starting amount;0;100,00;100,00;00001;EUR
+02/02/2027;Fictional income;0;12,50;112,50;00002;EUR
+03/02/2027;Fictional transit;2,75;0;109,75;00003;EUR
+03/02/2027;Fictional transit;2,75;0;107,00;00004;EUR

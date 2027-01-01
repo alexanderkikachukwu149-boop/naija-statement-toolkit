@@ -1,0 +1,4 @@
+Day,Text,Value,Ref,Ccy
+2027-01-01,Fictional local receipt,5000,LOCAL-1,NGN
+2027-01-02,Fictional remote receipt,25,REMOTE-1,USD
+2027-01-03,Fictional local purchase,-1000,LOCAL-2,NGN
