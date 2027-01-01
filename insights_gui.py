@@ -17,12 +17,13 @@ def display_money(minor,currency):
 
 class InsightsPanel(Gtk.Box):
     def __init__(self,current_snapshot,on_back,on_categories=None):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL,spacing=7);self.set_border_width(12)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL,spacing=6);self.set_border_width(10)
         self.current_snapshot=current_snapshot;self.report=None;self.views={};self.models={};self.items={};self.on_back=on_back
         self.pack_start(focused_hero("Understand your statement","Review observed money in/out and repeated debit patterns, without guessing income, expenses or subscriptions.","STATEMENT WORKSPACE / INSIGHTS"),False,False,0)
         cards=Gtk.Box(spacing=7,homogeneous=True);self.pack_start(cards,False,False,0);self.metrics={}
         for key,caption,note in [("in","MONEY IN","Gross credits"),("out","MONEY OUT","Gross debits"),("net","NET MOVEMENT","Not account balance"),("repeats","RECURRING CANDIDATES","Review before relying")]:
             card=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=2),"naija-card","naija-compact")
+            if key=="net":styled(card,"naija-net-card")
             card.pack_start(label(caption,"naija-card-label"),False,False,0);value=label("—","naija-card-value");value.set_selectable(True)
             card.pack_start(value,False,False,0);card.pack_start(label(note,"naija-card-note",wrap=True),False,False,0)
             cards.pack_start(card,True,True,0);self.metrics[key]=value
@@ -33,7 +34,10 @@ class InsightsPanel(Gtk.Box):
         self.search=Gtk.SearchEntry();self.search.set_width_chars(14);self.search.set_placeholder_text("Filter results");self.search.get_accessible().set_name("Filter insight results");actions.pack_start(self.search,False,False,0);self.search.connect("search-changed",self.mode_changed)
         self.save=primary_button("Export monthly CSV",self.save_dialog);actions.pack_end(self.save,False,False,0)
         actions.pack_end(secondary_button("Categories",lambda _:on_categories()) if on_categories else secondary_button("Back to review",lambda _:self.on_back()),False,False,0)
-        self.pack_start(self.stack,True,True,0)
+        self.results_split=Gtk.Paned(orientation=Gtk.Orientation.VERTICAL)
+        self.results_split.get_accessible().set_name("Resize insight results and source transactions")
+        self.results_split.pack1(self.stack,True,False)
+        self.pack_start(self.results_split,True,True,0)
         for mode,columns in [("months",("Month","Money in","Money out","Net movement","Rows","Dup. hints")),
                              ("outflows",("Description","Money out","Rows","Dup. hints")),
                              ("repeats",("Description","Exact debit","Occurrences","First date","Last date"))]:
@@ -42,7 +46,7 @@ class InsightsPanel(Gtk.Box):
                 graph=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=3),"naija-panel")
                 graph.pack_start(label("Last 12 observed months · gross credits and debits","naija-section-title"),False,False,0)
                 graph.pack_start(label("Teal = money in     Gold = money out     Missing months are not assumed to be zero.","naija-muted",wrap=True),False,False,0)
-                self.chart=Gtk.DrawingArea();self.chart.set_size_request(-1,96);self.chart.get_accessible().set_name("Gross money in and money out in last twelve observed months; exact values are in the table");self.chart.connect("draw",self.draw_chart);graph.pack_start(self.chart,False,False,0)
+                self.chart=Gtk.DrawingArea();self.chart.set_size_request(-1,78);self.chart.get_accessible().set_name("Gross money in and money out in last twelve observed months; exact values are in the table");self.chart.connect("draw",self.draw_chart);graph.pack_start(self.chart,False,False,0)
                 page.pack_start(graph,False,False,0)
             elif mode=="outflows":
                 page.pack_start(label("Grouped by description (case and whitespace only). Not merchant identification or expense classification.","naija-muted",wrap=True),False,False,0)
@@ -54,9 +58,11 @@ class InsightsPanel(Gtk.Box):
                 c=Gtk.TreeViewColumn(title,cell,text=i);c.set_resizable(True);c.set_min_width(180 if i==0 and mode!="months" else 90);c.set_expand(i==0 or (mode=="months" and i in (1,2,3)));view.append_column(c)
                 if (mode=="months" and i in (1,2,3,4,5)) or (mode=="outflows" and i in (1,2,3)) or (mode=="repeats" and i in (1,2)):cell.set_property("xalign",1.0)
             view.get_selection().connect("changed",self.selected,mode)
-            sc=Gtk.ScrolledWindow();sc.set_min_content_height(120 if mode=="months" else 85);sc.add(view);page.pack_start(sc,True,True,0)
+            sc=Gtk.ScrolledWindow();sc.set_min_content_height(86 if mode=="months" else 75);sc.add(view);page.pack_start(sc,True,True,0)
             self.stack.add_titled(page,mode,MODES[mode]);self.models[mode]=model;self.views[mode]=view
-        evidence=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=4),"naija-panel");self.pack_start(evidence,False,False,0)
+        evidence=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=4),"naija-panel")
+        self.results_split.pack2(evidence,False,True)
+        self.results_split.set_position(266)
         evidence.pack_start(label("SOURCE TRANSACTIONS","naija-eyebrow"),False,False,0)
         self.evidence_label=label("Select a result to see the original rows.","naija-muted",wrap=True);evidence.pack_start(self.evidence_label,False,False,0)
         self.evidence_store=Gtk.ListStore(str,str,str,str,str,str)
@@ -65,7 +71,7 @@ class InsightsPanel(Gtk.Box):
             cell=Gtk.CellRendererText();cell.set_property("ellipsize",Pango.EllipsizeMode.END)
             c=Gtk.TreeViewColumn(title,cell,text=i);c.set_resizable(True);c.set_min_width({0:88,1:170,2:170,3:85,4:85,5:95}[i]);c.set_expand(i==2);view.append_column(c)
             if i in (3,4):cell.set_property("xalign",1.0)
-        sc=Gtk.ScrolledWindow();sc.set_min_content_height(95);sc.set_max_content_height(130);sc.add(view);evidence.pack_start(sc,False,False,0)
+        sc=Gtk.ScrolledWindow();sc.set_min_content_height(76);sc.add(view);evidence.pack_start(sc,True,True,0)
         self.status=label("Analyses include duplicate hints in gross totals. No transactions are modified or removed.","naija-muted",wrap=True);self.pack_start(self.status,False,False,0)
         self.stack.connect("notify::visible-child-name",self.mode_changed);self.stack.set_visible_child_name("months");self.save.set_sensitive(False)
     def refresh(self):

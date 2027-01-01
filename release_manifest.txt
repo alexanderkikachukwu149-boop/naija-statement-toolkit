@@ -48,6 +48,7 @@ docs/screenshots/coverage-check.png
 docs/screenshots/currency-groups.png
 docs/screenshots/insights-monthly.png
 docs/screenshots/insights-recurring.png
+docs/screenshots/journal-focused.png
 docs/screenshots/journal.png
 docs/screenshots/ocr-review.png
 docs/screenshots/ofx.png
@@ -128,6 +129,7 @@ tests/gui_ofx_smoke.py
 tests/gui_pdf_collection_smoke.py
 tests/gui_pdf_smoke.py
 tests/gui_suggestions_smoke.py
+tests/gui_ux_smoke.py
 tests/gui_visual_smoke.py
 tests/ocr_fixture.py
 tests/office_interop_smoke.py

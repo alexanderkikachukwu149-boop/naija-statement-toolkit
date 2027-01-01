@@ -104,7 +104,7 @@ class ToolkitWindow(Gtk.Window):
         self.group_select.connect("changed",self.switch_currency_group)
         self.group_bar.set_no_show_all(True);box.pack_start(self.group_bar,False,False,0)
         self.import_panel=Gtk.Expander(label="Import settings  ·  source, format & currency")
-        self.import_panel.set_expanded(True);box.pack_start(self.import_panel,False,False,0)
+        self.import_panel.set_expanded(False);box.pack_start(self.import_panel,False,False,0)
         inputs=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=7),"naija-panel");self.import_panel.add(inputs)
         grid=Gtk.Grid(column_spacing=8,row_spacing=6);inputs.pack_start(grid,False,False,0)
         self.file=Gtk.FileChooserButton(title="Choose a local statement",action=Gtk.FileChooserAction.OPEN)
@@ -161,10 +161,15 @@ class ToolkitWindow(Gtk.Window):
         self.coverage_button=secondary_button("Check coverage",self.open_coverage);self.coverage_button.set_tooltip_text("Compare independent source counts, gross totals and PDF pages");table_head.pack_end(self.coverage_button,False,False,0)
 
         extra=Gtk.Popover.new(self.step_export);opts=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=5);opts.set_border_width(8)
+        opts.pack_start(label("NORMALIZED STATEMENT","naija-export-heading"),False,False,0)
         self.save=primary_button("Export all rows",lambda b:(extra.popdown(),self.save_dialog(b)));self.save.set_sensitive(False)
         opts.pack_start(self.save,False,False,0)
+        opts.pack_start(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL),False,False,2)
+        opts.pack_start(label("REVIEW REPORTS","naija-export-heading"),False,False,0)
         self.save_summary=secondary_button("Totals only (CSV / JSON)",lambda b:(extra.popdown(),self.summary_dialog(b)));self.save_summary.set_sensitive(False);opts.pack_start(self.save_summary,False,False,0)
         self.save_issues=secondary_button("Issue list (CSV)",lambda b:(extra.popdown(),self.issues_dialog(b)));self.save_issues.set_sensitive(False);opts.pack_start(self.save_issues,False,False,0)
+        opts.pack_start(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL),False,False,2)
+        opts.pack_start(label("DOWNSTREAM IMPORT","naija-export-heading"),False,False,0)
         self.save_accounting=secondary_button("Accounting import bundle (ZIP)",lambda b:(extra.popdown(),self.accounting_export_dialog(b)))
         self.save_accounting.set_sensitive(False);opts.pack_start(self.save_accounting,False,False,0)
         extra.add(opts);opts.show_all();self.step_export.set_popover(extra)
@@ -177,7 +182,7 @@ class ToolkitWindow(Gtk.Window):
         self.detailed_columns=Gtk.CheckButton(label="Details");self.detailed_columns.set_tooltip_text("Show time, duplicate, balance difference and original worksheet columns if present")
         review_bar.pack_start(self.detailed_columns,False,False,0)
 
-        self.status=label("Choose a local file or load a fictional example.","naija-muted",wrap=True)
+        self.status=label("Choose a local file or load a fictional example.","naija-muted","naija-notice",wrap=True)
         self.status.set_selectable(True);box.pack_start(self.status,False,False,0)
         self.store=Gtk.ListStore(*([str]*13));self.view=styled(Gtk.TreeView(model=self.store),"naija-table");self.columns=[]
         for idx,txt in enumerate(["Line","Date","Time","Description","Reference","Debit","Credit","Reported balance","Duplicate?","Balance status","Difference","Original sheet row","Review"]):
@@ -195,17 +200,36 @@ class ToolkitWindow(Gtk.Window):
         self.table_stack.add_named(scroll,"table")
         empty=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8),"naija-empty")
         empty.set_valign(Gtk.Align.FILL)
-        center=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8);center.set_valign(Gtk.Align.CENTER);center.set_halign(Gtk.Align.CENTER)
+        center=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=10);center.set_valign(Gtk.Align.CENTER);center.set_halign(Gtk.Align.CENTER)
         if ICON.is_file():center.pack_start(Gtk.Image.new_from_file(str(ICON)),False,False,0)
+        self.empty_kicker=label("PRIVATE BY DESIGN  /  LOCAL WORKSPACE","naija-welcome-kicker");self.empty_kicker.set_xalign(.5);center.pack_start(self.empty_kicker,False,False,0)
         self.empty_title=label("Start with a statement","naija-empty-title");self.empty_title.set_xalign(.5)
-        self.empty_text=label("Open a local CSV, OFX or QFX file, or try a fictional example.","naija-muted",wrap=True);self.empty_text.set_xalign(.5)
+        self.empty_text=label("Open a local CSV, OFX or QFX file, or try a fictional example.","naija-muted",wrap=True);self.empty_text.set_xalign(.5);self.empty_text.set_max_width_chars(58)
         center.pack_start(self.empty_title,False,False,0);center.pack_start(self.empty_text,False,False,0)
-        self.empty_action=primary_button("Choose statement",self.empty_clicked);center.pack_start(self.empty_action,False,False,0)
+        welcome_controls=Gtk.Box(spacing=8);welcome_controls.set_halign(Gtk.Align.CENTER)
+        self.empty_action=primary_button("Choose statement",self.empty_clicked);welcome_controls.pack_start(self.empty_action,False,False,0)
+        self.empty_demo=secondary_button("Try fictional example",lambda _:self.choose_sample(self.load_insights_demo))
+        self.empty_demo.get_accessible().set_name("Try fictional statement example");welcome_controls.pack_start(self.empty_demo,False,False,0)
+        center.pack_start(welcome_controls,False,False,0)
+        self.welcome_steps=Gtk.Box(spacing=7,homogeneous=True)
+        for heading,caption in [("01  IMPORT","Choose known format"),("02  REVIEW","Inspect source rows"),("03  EXPORT","Keep original evidence")]:
+            tile=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=3),"naija-welcome-step")
+            tile.pack_start(label(heading,"naija-welcome-step-label"),False,False,0)
+            tile.pack_start(label(caption,"naija-muted",wrap=True),False,False,0)
+            self.welcome_steps.pack_start(tile,True,True,0)
+        center.pack_start(self.welcome_steps,False,False,6)
+        self.empty_documents=secondary_button("Open document import (XLSX / PDF)",self.open_documents)
+        center.pack_start(self.empty_documents,False,False,0)
         empty.pack_start(center,True,True,0);self.table_stack.add_named(empty,"empty")
         scroll.show_all();empty.show_all()
         self.table_stack.set_visible_child_name("empty");box.pack_start(self.table_stack,True,True,0)
         inspector=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=3),"naija-inspector");box.pack_start(inspector,False,False,0)
-        inspector.pack_start(label("SOURCE EVIDENCE","naija-eyebrow"),False,False,0)
+        evidence_head=Gtk.Box(spacing=8)
+        evidence_head.pack_start(label("SOURCE EVIDENCE","naija-eyebrow"),True,True,0)
+        self.annotate_selected=secondary_button("Annotate selected row",self.open_selected_journal)
+        self.annotate_selected.set_sensitive(False)
+        evidence_head.pack_end(self.annotate_selected,False,False,0)
+        inspector.pack_start(evidence_head,False,False,0)
         self.row_detail=label("Select a transaction to see its source row and review reason.",wrap=True)
         self.row_detail.set_selectable(True);inspector.pack_start(self.row_detail,False,False,0)
         self.view.get_selection().connect("changed",self.select_row)
@@ -247,7 +271,8 @@ class ToolkitWindow(Gtk.Window):
 
     def sync_navigation(self):
         current=self.active_page
-        editing=self.import_panel.get_expanded()
+        ready=self.rows is not None
+        editing=not ready or self.import_panel.get_expanded()
         flagged=self.review_filter.get_active_id()=="flagged"
         buttons=[(self.nav_overview,current in {"statement","insights","categories"}),
                  (self.nav_xlsx,current=="xlsx"),(self.nav_wallet,current=="wallet"),(self.nav_compare,current=="compare"),(self.nav_journal,current=="journal")]
@@ -259,7 +284,6 @@ class ToolkitWindow(Gtk.Window):
             ctx=button.get_style_context()
             if on:ctx.add_class("naija-step-active")
             else:ctx.remove_class("naija-step-active")
-        ready=self.rows is not None
         self.hero_title.set_text("Import a statement" if editing else "Review issues" if flagged else "Statement overview")
         self.step_export.set_label((f"04  Export {self.group_currency} · {len(self.rows)} rows" if self.group_currency else f"04  Export · {len(self.rows)} rows") if ready else "04  Export")
         for button in (self.step_review,self.step_issues,self.step_insights):button.set_sensitive(ready)
@@ -522,6 +546,7 @@ class ToolkitWindow(Gtk.Window):
         self.source_context.set_text("Select the file and confirm its import rules.")
         self.set_empty(False)
         self.update_review_layout()
+        self.status.get_style_context().remove_class("naija-notice-warning")
         self.status.set_text("Settings changed. Preview the selected source before saving.")
         self.details.set_text("")
 
@@ -547,6 +572,7 @@ class ToolkitWindow(Gtk.Window):
         self.mapping, self.mapping_source = None, None
         self.invalidate()
         self.refresh_mapping_label()
+        if filename:self.import_panel.set_expanded(True)
 
     def refresh_mapping_label(self):
         custom = self.profile.get_active_id() == "custom"
@@ -671,8 +697,24 @@ class ToolkitWindow(Gtk.Window):
         self.refresh_mapping_label()
         return self.preview()
 
+    def open_selected_journal(self,*_):
+        snapshot=self.current_review_snapshot()
+        model,itr=self.view.get_selection().get_selected()
+        if snapshot is None or itr is None:return
+        line=int(model[itr][0])
+        self.open_journal()
+        page=self.pages["journal"]
+        if page.journal is None or page.journal.snapshot.fingerprint!=snapshot.fingerprint:
+            if not page.bind_current():
+                self.set_module("statement")
+                self.details.set_text("Journal unchanged; selected source row was not rebound.")
+                return
+        if not page.focus_source_row(line):
+            self.set_module("statement");self.details.set_text("Selected source row could not be located in this journal.")
+
     def select_row(self,selection):
         model,itr=selection.get_selected()
+        self.annotate_selected.set_sensitive(itr is not None and self.rows is not None)
         if itr is None:
             self.row_detail.set_text("Select a transaction to see its source row and review reason.");return
         line,origin,status,duplicate=model[itr][0],model[itr][11],model[itr][9],model[itr][8]
@@ -688,6 +730,9 @@ class ToolkitWindow(Gtk.Window):
         self.empty_title.set_text("No matching transactions" if filtered else "Start with a statement")
         self.empty_text.set_text("Your full snapshot is unchanged. Clear the filters to see all records." if filtered else "Open a local CSV, OFX or QFX file, or try a fictional example.")
         self.empty_action.set_label("Clear filters" if filtered else "Choose statement")
+        for item in (self.empty_demo,self.empty_documents,self.empty_kicker,self.welcome_steps):
+            item.set_visible(not filtered)
+
 
     def empty_clicked(self,*_):
         if self.rows is not None:
@@ -755,7 +800,12 @@ class ToolkitWindow(Gtk.Window):
             if meta["reported_ledger_balance"] is not None:evidence.append(f"Reported ledger {currency} {meta['reported_ledger_balance']} ({meta['ledger_date']})")
             if meta["reported_available_balance"] is not None:evidence.append(f"Available {currency} {meta['reported_available_balance']} ({meta['available_date']})")
             evidence.append("Balances not verified.")
-        self.status.set_text("  ·  ".join(evidence) or "No current source flags. No balance certification.")
+        self.status.set_text("REVIEW  ·  "+"  ·  ".join(evidence) if evidence else "REVIEW  ·  No current source flags. No balance certification.")
+        warning=bool(duplicates or (self.checks and any(c.status=="mismatch" for c in self.checks.values())))
+        ctx=self.status.get_style_context()
+        if warning:ctx.add_class("naija-notice-warning")
+        else:ctx.remove_class("naija-notice-warning")
+
         if self.group_currency:self.status.set_text(f"{self.group_currency} group only · no cross-currency total or balance check. "+self.status.get_text())
 
     def group_metadata(self):

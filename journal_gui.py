@@ -12,7 +12,7 @@ class JournalPanel(Gtk.Box):
     def __init__(self,current_snapshot,open_import):
         super().__init__(orientation=Gtk.Orientation.VERTICAL,spacing=8)
         self.set_border_width(16);self.current_snapshot=current_snapshot
-        self.journal=None;self.current=None;self.visible_rows=[];self.saved=False
+        self.journal=None;self.current=None;self.visible_rows=[];self.saved=False;self.focus_line=None
         self.pack_start(focused_hero("Review journal","Annotate evidence without changing transaction amounts or clearing source flags.","EVIDENCE / REVIEW JOURNAL"),False,False,0)
         bind=styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=5),"naija-panel")
         self.pack_start(bind,False,False,0)
@@ -42,7 +42,7 @@ class JournalPanel(Gtk.Box):
         self.search=Gtk.SearchEntry();self.search.set_placeholder_text("Search reference, description or note")
         self.search.set_hexpand(True);toolbar.pack_start(self.search,True,True,0)
         self.filter=Gtk.ComboBoxText()
-        for key,name in [("flagged","Source flags"),("all","All rows"),*STATUSES.items()]:self.filter.append(key,name)
+        for key,name in [("flagged","Source flags"),("all","All rows"),("focused","Selected source row"),*STATUSES.items()]:self.filter.append(key,name)
         self.filter.set_active_id("flagged");toolbar.pack_start(self.filter,False,False,0)
         self.edit=primary_button("Edit decision…",self.edit_dialog);self.edit.set_sensitive(False)
         toolbar.pack_end(self.edit,False,False,0)
@@ -95,7 +95,7 @@ class JournalPanel(Gtk.Box):
             if self.journal.snapshot.fingerprint==self.current.fingerprint:
                 self.progress.set_text("This journal already matches the current normalized preview.");return True
             if self.journal.decisions and not self.confirm_replace("Switch to the current statement?"):return False
-        self.journal=Journal(self.current);self.saved=False
+        self.journal=Journal(self.current);self.saved=False;self.focus_line=None
         self.source.set_text(f"{self.current.source.name} · {self.current.currency} · snapshot {self.current.fingerprint[:12]}")
         self.progress.set_text("New in-memory journal. Save explicitly to preserve annotations.")
         self.filter.set_active_id("flagged" if self.journal.flagged else "all");self.search.set_text("")
@@ -108,7 +108,10 @@ class JournalPanel(Gtk.Box):
         self.store.clear();self.visible_rows=[]
         for k,v in j.summary().items():
             if k in self.metrics:self.metrics[k].set_text(str(v))
-        matched=j.filter(self.filter.get_active_id(),self.search.get_text())
+        mode=self.filter.get_active_id()
+        matched=j.filter("all" if mode=="focused" else mode,self.search.get_text())
+        if mode=="focused":matched=[row for row in matched if row.source_row==self.focus_line]
+
         self.visible_rows=matched[:LIMIT]
         for row in self.visible_rows:
             d=j.decision(row.source_row)
@@ -120,6 +123,17 @@ class JournalPanel(Gtk.Box):
         for i,r in enumerate(self.visible_rows):
             if r.source_row==selected:self.view.get_selection().select_path(Gtk.TreePath.new_from_indices([i]));break
         self.select(self.view.get_selection())
+
+    def focus_source_row(self,line):
+        """Navigate from the statement inspector without altering or auto-annotating a row."""
+        if self.journal is None or line not in self.journal.rows:return False
+        self.focus_line=line
+        self.search.set_text("");self.filter.set_active_id("focused")
+        self.render()
+        if len(self.visible_rows)!=1 or self.visible_rows[0].source_row!=line:return False
+        self.view.get_selection().select_path(Gtk.TreePath.new_from_indices([0]))
+        self.view.grab_focus()
+        return True
 
     def selected_line(self):
         model,itr=self.view.get_selection().get_selected()
